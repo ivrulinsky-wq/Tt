@@ -1,0 +1,134 @@
+<div id="st_hud_settings" class="st-hud-settings">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <b>Dynamic Story HUD (Mobile)</b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+        </div>
+        <div class="inline-drawer-content">
+            <!-- Master Enable Toggle -->
+            <div class="st-hud-setting-row">
+                <label class="checkbox_label" for="st_hud_enabled">
+                    <input id="st_hud_enabled" type="checkbox" />
+                    <span>Enable Dynamic Story HUD</span>
+                </label>
+            </div>
+
+            <hr class="sysHR" />
+
+            <!-- Pill Placement -->
+            <div class="st-hud-setting-group">
+                <label for="st_hud_pill_position">
+                    <strong>Collapsed Pill Position</strong>
+                </label>
+                <select id="st_hud_pill_position" class="text_pole">
+                    <option value="top-right">Top-Right (Below Top Bar)</option>
+                    <option value="top-center">Top-Center (Below Top Bar)</option>
+                    <option value="above-input">Above Input Bar</option>
+                </select>
+                <small class="st-hud-hint">
+                    Automatically respects mobile safe-area insets, the top toolbar, and the chat input bar.
+                </small>
+            </div>
+
+            <!-- Group Chat Behavior -->
+            <div class="st-hud-setting-group">
+                <label for="st_hud_group_prompt_mode">
+                    <strong>Group Chat Prompt Mode</strong>
+                </label>
+                <select id="st_hud_group_prompt_mode" class="text_pole">
+                    <option value="speaker">Active Speaker Only (Compact — Recommended)</option>
+                    <option value="all">All Present Characters (Multi-Object JSON)</option>
+                </select>
+                <small class="st-hud-hint">
+                    <b>Active Speaker</b> asks <code>{{char}}</code> to update only their own stats + shared scene.
+                    <b>All Present</b> lets the LLM update every tracked character in a single turn.
+                </small>
+            </div>
+
+            <div class="st-hud-setting-row">
+                <label class="checkbox_label" for="st_hud_group_auto_follow">
+                    <input id="st_hud_group_auto_follow" type="checkbox" />
+                    <span>Auto-follow latest speaker in group chats</span>
+                </label>
+            </div>
+
+            <hr class="sysHR" />
+
+            <!-- Prompt Injection Depth & Role -->
+            <div class="st-hud-setting-grid">
+                <div class="st-hud-setting-group">
+                    <label for="st_hud_injection_depth">
+                        <strong>Injection Depth</strong>
+                    </label>
+                    <input
+                        id="st_hud_injection_depth"
+                        class="text_pole"
+                        type="number"
+                        min="0"
+                        max="99"
+                        step="1"
+                        value="1"
+                    />
+                </div>
+                <div class="st-hud-setting-group">
+                    <label for="st_hud_injection_role">
+                        <strong>Injection Role</strong>
+                    </label>
+                    <select id="st_hud_injection_role" class="text_pole">
+                        <option value="system">System</option>
+                        <option value="user">User</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Custom Prompt Template -->
+            <div class="st-hud-setting-group">
+                <div class="st-hud-label-row">
+                    <label for="st_hud_prompt_template">
+                        <strong>HUD Prompt Template</strong>
+                    </label>
+                    <button
+                        id="st_hud_reset_prompt"
+                        type="button"
+                        class="menu_button menu_button_icon st-hud-btn-compact"
+                        title="Restore default prompt template for the selected mode"
+                    >
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Reset to Default</span>
+                    </button>
+                </div>
+                <textarea
+                    id="st_hud_prompt_template"
+                    class="text_pole textarea_compact"
+                    rows="9"
+                    placeholder="Leave blank to use built-in Solo / Group prompt, or use {{state}} and {{char}}..."
+                ></textarea>
+                <small class="st-hud-hint">
+                    Use <code>{{state}}</code> for the active HUD JSON and <code>{{char}}</code> for the active speaker.
+                    Leave blank to auto-switch between built-in Solo and Group prompts.
+                </small>
+            </div>
+
+            <hr class="sysHR" />
+
+            <!-- Debug & Reset Controls -->
+            <div class="st-hud-setting-row">
+                <label class="checkbox_label" for="st_hud_debug_raw">
+                    <input id="st_hud_debug_raw" type="checkbox" />
+                    <span>Show raw <code>&lt;st_hud&gt;</code> block in chat (Debug)</span>
+                </label>
+            </div>
+
+            <div class="st-hud-setting-actions">
+                <button
+                    id="st_hud_reset_chat_state"
+                    type="button"
+                    class="menu_button menu_button_icon st-hud-btn-danger"
+                >
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>Reset Current Chat HUD State</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
